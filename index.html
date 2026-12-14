@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>plan punya sayang akuuu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(
+    180deg,
+    #f8c6a9 0%,
+    #d5c9ed 28%,
+    #b9d5ef 65%,
+    #a1c6e7 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px 190px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* MATAHARI */
+.sun {
+  position: fixed;
+  top: 8%;
+  right: 13%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(#fff0c5, #ffb17d);
+  box-shadow: 0 0 45px #ffc18f;
+  animation: sunGlow 5s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 70px #ffb477;
+  }
+}
+
+/* KUPU-KUPU */
+.butterfly {
+  position: fixed;
+  left: -60px;
+  z-index: 3;
+  font-size: 28px;
+  pointer-events: none;
+  animation: fly 20s linear infinite;
+}
+
+.b1 { top: 12%; animation-duration: 19s; }
+.b2 { top: 30%; animation-duration: 24s; animation-delay: 4s; }
+.b3 { top: 55%; animation-duration: 22s; animation-delay: 8s; }
+.b4 { top: 75%; animation-duration: 26s; animation-delay: 2s; }
+.b5 { top: 43%; animation-duration: 21s; animation-delay: 11s; }
+
+@keyframes fly {
+  0% {
+    left: -60px;
+    transform: translateY(0) rotate(-15deg);
+  }
+  25% {
+    transform: translateY(-30px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(20px) rotate(-10deg);
+  }
+  75% {
+    transform: translateY(-25px) rotate(12deg);
+  }
+  100% {
+    left: 110%;
+    transform: translateY(0) rotate(-15deg);
+  }
+}
+
+/* BUNGA LAVENDER */
+.flower {
+  position: fixed;
+  z-index: 2;
+  font-size: 27px;
+  pointer-events: none;
+  animation: flowerFloat 5s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 8%; }
+.f2 { top: 29%; right: 8%; animation-delay: 1s; }
+.f3 { top: 63%; left: 7%; animation-delay: 2s; }
+.f4 { top: 78%; right: 8%; animation-delay: .5s; }
+.f5 { top: 48%; right: 5%; animation-delay: 1.5s; }
+.f6 { top: 85%; left: 35%; animation-delay: 2.5s; }
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(12deg);
+  }
+}
+
+/* PLANNER */
+.container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 23px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.78);
+  border: 2px solid rgba(255,255,255,.9);
+  box-shadow: 0 12px 35px rgba(58,91,139,.2);
+}
+
+.header {
+  text-align: center;
+}
+
+.header .icon {
+  font-size: 42px;
+}
+
+h1 {
+  color: #6679a9;
+  margin: 8px 0;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #9886b5;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 2px solid #d9d7f2;
+  border-radius: 15px;
+  outline: none;
+  background: #fbfaff;
+  color: #687ba6;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #a99bd9;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 13px;
+  background: #879fc9;
+  color: white;
+  padding: 0 17px;
+  font-size: 20px;
+}
+
+button:hover {
+  background: #6c86b7;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 22px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0efff;
+  color: #77709e;
+  padding: 13px;
+  border-radius: 13px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+.delete {
+  background: #d8c8e9;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  color: #9991b7;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+/* LAUT */
+.ocean {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 165px;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #83c2e5 0%,
+    #559bc8 45%,
+    #3479aa 100%
+  );
+}
+
+/* OMBAK BERBENTUK ~~~~ */
+.wave {
+  position: absolute;
+  top: -15px;
+  left: -50%;
+  width: 200%;
+  height: 65px;
+  background: rgba(225,245,255,.35);
+  clip-path: polygon(
+    0% 45%,
+    10% 20%,
+    20% 45%,
+    30% 70%,
+    40% 45%,
+    50% 20%,
+    60% 45%,
+    70% 70%,
+    80% 45%,
+    90% 20%,
+    100% 45%,
+    100% 100%,
+    0% 100%
+  );
+  animation: oceanWave 8s ease-in-out infinite alternate;
+}
+
+.wave.two {
+  top: -5px;
+  opacity: .65;
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+
+.wave.three {
+  top: 5px;
+  opacity: .45;
+  animation-duration: 14s;
+}
+
+@keyframes oceanWave {
+  from {
+    transform: translateX(-3%) translateY(0);
+  }
+  to {
+    transform: translateX(3%) translateY(8px);
+  }
+}
+
+/* PANTULAN CAHAYA MATAHARI */
+.sunlight {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reflection {
+  position: absolute;
+  left: 50%;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,220,169,.5),
+    #fff5dc,
+    #ffd09d,
+    rgba(255,245,220,.6),
+    transparent
+  );
+  filter: blur(1px);
+  box-shadow: 0 0 8px rgba(255,221,171,.6);
+  animation: sunlightMove 5s ease-in-out infinite alternate;
+}
+
+.r1 { top: 8px; width: 25%; animation-delay: 0s; }
+.r2 { top: 20px; width: 45%; animation-delay: .7s; }
+.r3 { top: 34px; width: 32%; animation-delay: 1.2s; }
+.r4 { top: 48px; width: 65%; animation-delay: .3s; }
+.r5 { top: 62px; width: 40%; animation-delay: 1.5s; }
+.r6 { top: 76px; width: 75%; animation-delay: .8s; }
+.r7 { top: 90px; width: 50%; animation-delay: 1.8s; }
+.r8 { top: 104px; width: 30%; animation-delay: 1s; }
+
+@keyframes sunlightMove {
+  from {
+    opacity: .35;
+    transform: translateX(-50%) scaleX(.7);
+  }
+  to {
+    opacity: .95;
+    transform: translateX(-50%) scaleX(1.15);
+  }
+}
+
+/* KILAUAN AIR */
+.sparkle {
+  position: absolute;
+  color: #fff5db;
+  font-size: 17px;
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+.s1 { left: 12%; top: 45px; }
+.s2 { left: 40%; top: 75px; animation-delay: 1s; }
+.s3 { right: 15%; top: 35px; animation-delay: 2s; }
+.s4 { right: 38%; top: 110px; animation-delay: .5s; }
+
+@keyframes sparkle {
+  50% {
+    opacity: .2;
+    transform: scale(1.4);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<!-- Kupu-kupu -->
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+<div class="butterfly b4">🦋</div>
+<div class="butterfly b5">🦋</div>
+
+<!-- Lavender -->
+<div class="flower f1">🪻</div>
+<div class="flower f2">💜</div>
+<div class="flower f3">🪻</div>
+<div class="flower f4">🌸</div>
+<div class="flower f5">🪻</div>
+<div class="flower f6">✿</div>
+
+<!-- PLANNER -->
+<div class="container">
+
+  <div class="header">
+    <div class="icon">🌊🦋</div>
+    <h1>Target masa depan buat sayangkuu</h1>
+    <p class="subtitle">
+     target buat masa depannya sayang? ♡
+    </p>
+  </div>
+
+  <div class="input-area">
+    <input
+      type="text"
+      id="taskInput"
+      placeholder="Write your plans..."
+    >
+    <button onclick="addTask()">+</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <div class="footer">
+    ♡ semoga tercapai semua target kamu ya sayang♡
+  </div>
+
+</div>
+
+<!-- LAUT -->
+<div class="ocean">
+
+  <div class="sunlight">
+    <div class="reflection r1"></div>
+    <div class="reflection r2"></div>
+    <div class="reflection r3"></div>
+    <div class="reflection r4"></div>
+    <div class="reflection r5"></div>
+    <div class="reflection r6"></div>
+    <div class="reflection r7"></div>
+    <div class="reflection r8"></div>
+  </div>
+
+  <div class="wave"></div>
+  <div class="wave two"></div>
+  <div class="wave three"></div>
+
+  <span class="sparkle s1">✧</span>
+  <span class="sparkle s2">✦</span>
+  <span class="sparkle s3">✧</span>
+  <span class="sparkle s4">✦</span>
+
+</div>
+
+<script>
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const task = input.value.trim();
+
+  if (task === "") {
+    alert("Write something first! ♡");
+    return;
+  }
+
+  const li = document.createElement("li");
+
+  const text = document.createElement("span");
+  text.className = "task-text";
+  text.textContent = task;
+
+  text.onclick = function() {
+    text.classList.toggle("done");
+  };
+
+  const del = document.createElement("button");
+  del.className = "delete";
+  del.textContent = "×";
+
+  del.onclick = function() {
+    li.remove();
+  };
+
+  li.appendChild(text);
+  li.appendChild(del);
+
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+
+document.getElementById("taskInput")
+.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    addTask();
+  }
+});
+</script>
+
+</body>
+</html>
